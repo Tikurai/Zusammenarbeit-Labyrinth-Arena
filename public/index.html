@@ -207,8 +207,8 @@ body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 40%,#303
         <span>Gegen andere Spieler im selben Netz oder über denselben Link. Der Server muss laufen.</span>
       </button>
       <button class="mode-btn" data-mode="offline">
-        <b>OFFLINE</b>
-        <span>Allein gegen Bots. Kein Server nötig, ideal zum Testen.</span>
+        <b>TRAINING</b>
+        <span>Solo gegen Bots. Ideal zum Üben und Ausprobieren neuer Power-Ups.</span>
       </button>
     </div>
 
@@ -938,7 +938,7 @@ document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', 
   $('botRow').hidden = mode !== 'offline';
   if (mode === 'offline') {
     startButton.disabled = false;
-    connectionText.textContent = 'Offline-Modus: Es wird kein Server benötigt.';
+    connectionText.textContent = 'Training: Du spielst allein gegen Bots.';
   } else {
     startButton.disabled = true;
     connectionText.textContent = 'Verbinde mit dem Server...';
@@ -976,7 +976,7 @@ function connectOnline() {
   if (typeof io === 'undefined') {
     connectionText.textContent =
       'Kein Server gefunden. Starte "node server.js" und öffne die Seite über http://localhost:3000. ' +
-      'Oder nutze den Offline-Modus.';
+      'Oder nutze den Trainings-Modus.';
     return;
   }
 
@@ -1054,7 +1054,7 @@ function startOffline() {
     game.addPlayer('bot' + n, { name: 'BOT0' + n, color: hex, bot: true });
   }
 
-  $('modeLabel').innerHTML = '<span class="online" style="color:#e8bd45">●</span> OFFLINE · GEGEN BOTS' + (chaosSel ? ' · CHAOS' : '');
+  $('modeLabel').innerHTML = '<span class="online" style="color:#e8bd45">●</span> TRAINING · GEGEN BOTS' + (chaosSel ? ' · CHAOS' : '');
   gameStarted = true;
   $('startModal').hidden = true;
   clearInterval(localTimer);
