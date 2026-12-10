@@ -53,6 +53,7 @@ class Game {
   setChaos(flag) { this.chaos = !!flag; this.buildArena(); this.onMap(); }
 
   buildArena() {
+    this.theme = ['concrete', 'desert', 'jungle'][Math.floor(Math.random() * 3)];   // nur Optik
     const m = this.map;
     for (const row of m) for (let c = 0; c < row.length; c++) if (row[c] >= 2) row[c] = 0;
     this.traps = []; this.lasers = [];
@@ -453,7 +454,7 @@ class Game {
       items: this.items.map(i => ({ id: i.id, type: i.type, special: i.special, x: i.x, y: i.y, ttl: i.expiresAt - now })),
       traps: this.traps.map(t => ({ r: t.r, c: t.c, active: t.active, warn: t.warn })),
       lasers: this.lasers.map(l => ({ r: l.r, c: l.c, d: l.d, on: l.on })),
-      matchOver: this.matchOver, winner: this.winner
+      matchOver: this.matchOver, winner: this.winner, theme: this.theme
     };
   }
 }

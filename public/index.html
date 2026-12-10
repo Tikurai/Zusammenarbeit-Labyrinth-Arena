@@ -328,6 +328,12 @@ function drawTankShape(c, color) {
 }
 
 /* ======================= ARENA-HINTERGRUND (einmal gezeichnet) ======================= */
+let theme = 'concrete';
+const THEME_PAL = {
+  concrete: { floor:'#6f6d52', h:55,  s:15, l:41, gA:'#6b7a3a', gB:'#8a8a4a', stone:'#9a9784' },
+  desert:   { floor:'#c9a86a', h:40,  s:42, l:57, gA:'#a8905a', gB:'#b8a06a', stone:'#e0d0a4' },
+  jungle:   { floor:'#3d5a35', h:105, s:28, l:26, gA:'#2f8a3a', gB:'#4aa04a', stone:'#7a8a70' }
+};
 let bg = null;
 
 function rng(a) {
@@ -356,15 +362,16 @@ function buildBackground() {
   canvas.width = W; canvas.height = H;
   bg = document.createElement('canvas'); bg.width = W; bg.height = H;
   const g = bg.getContext('2d'), R = rng(20240611);
+  const P = THEME_PAL[theme] || THEME_PAL.concrete;
 
   const open = [];
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (map[r][c] !== 1) open.push([r, c]);
   const pick = () => open[Math.floor(R() * open.length)];
 
   // Boden: sandig-erdig mit Flecken
-  g.fillStyle = '#6f6d52'; g.fillRect(0, 0, W, H);
+  g.fillStyle = P.floor; g.fillRect(0, 0, W, H);
   for (const [r, c] of open) {
-    g.fillStyle = `hsl(${55 + R() * 6},15%,${41 + R() * 5}%)`;
+    g.fillStyle = `hsl(${P.h + R() * 6},${P.s}%,${P.l + R() * 5}%)`;
     g.fillRect(c * T, r * T, T, T);
   }
   for (let i = 0; i < 520; i++) {
@@ -393,13 +400,25 @@ function buildBackground() {
   }
   for (let i = 0; i < open.length * 1.3; i++) {
     const [r, c] = pick(), x = c * T + 4 + R() * 42, y = r * T + 6 + R() * 40;
-    g.strokeStyle = R() < .5 ? '#6b7a3a' : '#8a8a4a'; g.lineWidth = 1.3;
+    g.strokeStyle = R() < .5 ? P.gA : P.gB; g.lineWidth = 1.3;
     for (let k = -1; k <= 1; k++) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + k * 3, y - 5 - R() * 3); g.stroke(); }
   }
   for (let i = 0; i < open.length * .8; i++) {
     const [r, c] = pick(), x = c * T + 5 + R() * 40, y = r * T + 5 + R() * 40, s = 1.5 + R() * 2.5;
     g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(x + 1, y + 1.5, s, s * .7, 0, 0, 7); g.fill();
-    g.fillStyle = '#9a9784'; g.beginPath(); g.ellipse(x, y, s, s * .7, 0, 0, 7); g.fill();
+    g.fillStyle = P.stone; g.beginPath(); g.ellipse(x, y, s, s * .7, 0, 0, 7); g.fill();
+  }
+
+  // Zusatzdeko je Design
+  if (theme === 'desert') for (let i = 0; i < open.length * 1.2; i++) {          // Sanddünen-Rippel
+    const [r, c] = pick(), x = c * T + R() * T, y = r * T + R() * T;
+    g.strokeStyle = R() < .5 ? 'rgba(255,235,170,.18)' : 'rgba(120,85,40,.16)'; g.lineWidth = 1.5;
+    g.beginPath(); g.arc(x, y, 6 + R() * 10, Math.PI * 1.1, Math.PI * 1.9); g.stroke();
+  }
+  if (theme === 'jungle') for (let i = 0; i < open.length * 1.5; i++) {          // Laubflecken
+    const [r, c] = pick(), x = c * T + R() * T, y = r * T + R() * T;
+    g.fillStyle = R() < .5 ? 'rgba(40,120,50,.22)' : 'rgba(20,80,35,.2)';
+    g.beginPath(); g.ellipse(x, y, 4 + R() * 7, 2 + R() * 4, R() * 3, 0, 7); g.fill();
   }
 
   // Warnstreifen innen am Rand
@@ -438,6 +457,27 @@ function buildBackground() {
     }
   }
 
+  // Wüste: Sandstein / Dschungel: bemooster Tempelstein (ersetzt die Betonblöcke, Metallrand bleibt)
+  if (theme !== 'concrete') for (let r = 1; r < rows - 1; r++) for (let c = 1; c < cols - 1; c++) {
+    if (map[r][c] !== 1) continue;
+    const x = c * T, y = r * T, des = theme === 'desert';
+    g.fillStyle = des ? '#b8955a' : '#46573f'; g.fillRect(x, y, T, T);
+    g.fillStyle = des ? '#dcc388' : '#6c8260'; g.fillRect(x + 2, y + 2, T - 4, 9);
+    g.fillStyle = des ? '#c9a66a' : '#566a4c'; g.fillRect(x + 4, y + 12, T - 8, T - 18);
+    g.strokeStyle = des ? '#8e6d38' : '#2d3a29'; g.lineWidth = 2; g.beginPath();
+    g.moveTo(x + 4, y + 26); g.lineTo(x + 46, y + 26); g.moveTo(x + 25, y + 12); g.lineTo(x + 25, y + 26);
+    g.moveTo(x + 14, y + 26); g.lineTo(x + 14, y + 44); g.moveTo(x + 38, y + 26); g.lineTo(x + 38, y + 44); g.stroke();
+    g.fillStyle = des ? '#7d5e2f' : '#252f22'; g.fillRect(x, y + 46, T, 4);
+    if (des) {
+      if (R() < .5) { g.fillStyle = 'rgba(240,215,150,.55)'; g.fillRect(x + R() * 30, y + T - 8, 10 + R() * 12, 4); }
+    } else {
+      g.fillStyle = 'rgba(70,150,60,.6)';
+      for (let k = 0; k < 3; k++) g.fillRect(x + R() * 38, y + 8 + R() * 30, 5 + R() * 8, 3 + R() * 3);
+      g.strokeStyle = '#2f7a35'; g.lineWidth = 2; g.beginPath();
+      const vx = x + 6 + R() * 38; g.moveTo(vx, y + 2); g.lineTo(vx + R() * 6 - 3, y + 14 + R() * 20); g.stroke();
+    }
+  }
+
   // Holzwände (2 = heil, 3/4 = zunehmend rissig)
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
     const v = map[r][c]; if (v < 2) continue;
@@ -448,6 +488,17 @@ function buildBackground() {
     g.beginPath();
     for (let k = 0; k < v - 2; k++) { g.moveTo(x + 10 + k * 12, y + 4); g.lineTo(x + 20 + k * 8, y + 25); g.lineTo(x + 12 + k * 14, y + 46); }
     g.stroke();
+  }
+
+  // Wüste: Holzwände werden zu großen Kisten, Dschungel: Holz mit Moos
+  if (theme !== 'concrete') for (let r = 1; r < rows - 1; r++) for (let c = 1; c < cols - 1; c++) {
+    if (!(map[r][c] >= 2)) continue;
+    const x = c * T, y = r * T;
+    g.strokeStyle = theme === 'desert' ? '#5a3a18' : '#2f4a28'; g.lineWidth = 3; g.beginPath();
+    g.moveTo(x + 4, y + 4); g.lineTo(x + T - 4, y + T - 4); g.moveTo(x + T - 4, y + 4); g.lineTo(x + 4, y + T - 4); g.stroke();
+    if (theme === 'jungle') { g.fillStyle = 'rgba(70,150,60,.55)'; g.fillRect(x + 3, y + 3, T - 6, 7); }
+    g.fillStyle = '#caa24a';
+    for (const [nx, ny] of [[7, 7], [T - 7, 7], [7, T - 7], [T - 7, T - 7]]) { g.beginPath(); g.arc(x + nx, y + ny, 2, 0, 7); g.fill(); }
   }
 
   // Abdunkelung zu den Rändern
@@ -792,6 +843,7 @@ function drawBullets(list) {
 
 function frame() {
   requestAnimationFrame(frame);
+  if (lastState && lastState.theme && lastState.theme !== theme) { theme = lastState.theme; buildBackground(); }
   if (!bg) return;
   const now = performance.now();
   ctx.drawImage(bg, 0, 0);
