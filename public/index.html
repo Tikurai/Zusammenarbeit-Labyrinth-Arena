@@ -12,7 +12,7 @@
 body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 40%,#303b35,#141b18 85%);color:#e7e9df;font-family:Arial,sans-serif;padding:18px 14px}
 
 /* LAYOUT: links | Spielfeld | rechts - die Seiten sind in ihrem Bereich mittig */
-.layout{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;align-items:center;min-height:calc(100vh - 36px);max-width:2200px;margin:0 auto}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;align-items:center;min-height:calc(100vh - 36px);max-width:2200px;margin:0 auto;user-select:none}
 .side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-width:0}
 .side>*{width:100%;max-width:330px}
 .field{position:relative;width:max(520px,min(calc(100vw - 620px),calc((100vh - 190px) * 1.5 + 34px)))}
@@ -33,13 +33,16 @@ body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 40%,#303
 /* Steuerung */
 .controls h3{margin:2px 0 14px;text-align:center;color:#c4d59a;font-size:13px;letter-spacing:3px}
 .ctl-label{color:#89977e;font-size:10px;letter-spacing:2px;text-align:center;margin:12px 0 8px}
-.dpad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);gap:6px;justify-content:center}
+.pads,.shoot{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.dpad{display:grid;grid-template-columns:repeat(3,36px);grid-template-rows:repeat(2,36px);gap:5px}
 .dpad .key:nth-child(1){grid-column:2;grid-row:1}
 .dpad .key:nth-child(2){grid-column:1;grid-row:2}
 .dpad .key:nth-child(3){grid-column:2;grid-row:2}
 .dpad .key:nth-child(4){grid-column:3;grid-row:2}
-.key{display:flex;align-items:center;justify-content:center;background:#39453b;border:1px solid #66745d;border-bottom-width:3px;border-radius:6px;color:#fff;font-weight:bold;font-size:18px}
-.key.space{height:40px;font-size:12px;letter-spacing:3px}
+.key{display:flex;align-items:center;justify-content:center;background:#39453b;border:1px solid #66745d;border-bottom-width:3px;border-radius:6px;color:#fff;font-weight:bold;font-size:15px}
+.key.space{height:36px;padding:0 12px;font-size:11px;letter-spacing:2px}
+.key.mouse{height:36px;padding:0 10px;gap:7px;font-size:11px;letter-spacing:1px}
+.or{color:#89977e;font-size:10px;letter-spacing:2px}
 .menu-btn{background:#151d19;color:#aab79c;border:1px solid #495644;border-radius:6px;padding:10px;font-size:11px;letter-spacing:2px;cursor:pointer}
 .menu-btn:hover{background:#1d2822;color:#e2e8d1}
 
@@ -95,6 +98,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 40%,#303
 .bot-row{display:flex;gap:8px}
 .bot-btn{flex:1;padding:11px;background:#111a15;color:#c4d59a;border:1px solid #65745a;border-radius:6px;font-size:15px;font-weight:bold;cursor:pointer}
 .bot-btn.selected{background:#718e4c;color:#fff;border-color:#a1bc78}
+.arena-btn{flex:1;padding:11px;background:#111a15;color:#c4d59a;border:1px solid #65745a;border-radius:6px;font-size:13px;font-weight:bold;letter-spacing:1px;cursor:pointer}.arena-btn.selected{background:#718e4c;color:#fff;border-color:#a1bc78}
 .start-button{margin-top:20px;width:100%;padding:14px;background:#718e4c;color:#fff;border:1px solid #a1bc78;border-radius:6px;font-size:15px;font-weight:bold;letter-spacing:2px;cursor:pointer}
 .start-button:hover:not(:disabled){background:#86a85b}
 .start-button:disabled{opacity:.5;cursor:wait}
@@ -138,11 +142,28 @@ body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 40%,#303
     <div class="panel controls">
       <h3>STEUERUNG</h3>
       <div class="ctl-label">BEWEGEN</div>
-      <div class="dpad">
-        <div class="key">↑</div><div class="key">←</div><div class="key">↓</div><div class="key">→</div>
+      <div class="pads">
+        <div class="dpad">
+          <div class="key">↑</div><div class="key">←</div><div class="key">↓</div><div class="key">→</div>
+        </div>
+        <span class="or">ODER</span>
+        <div class="dpad">
+          <div class="key">W</div><div class="key">A</div><div class="key">S</div><div class="key">D</div>
+        </div>
       </div>
       <div class="ctl-label">SCHIESSEN</div>
-      <div class="key space">LEERTASTE</div>
+      <div class="shoot">
+        <div class="key space">LEERTASTE</div>
+        <span class="or">ODER</span>
+        <div class="key mouse">
+          <svg width="14" height="20" viewBox="0 0 16 22" aria-hidden="true">
+            <path d="M8 1A7 7 0 0 0 1 8V9H8Z" fill="#ffd24a"/>
+            <rect x="1" y="1" width="14" height="20" rx="7" fill="none" stroke="#fff" stroke-width="1.5"/>
+            <path d="M8 1V9M1 9H15" stroke="#fff" stroke-width="1.5" fill="none"/>
+          </svg>
+          LINKSKLICK
+        </div>
+      </div>
     </div>
     <button class="menu-btn" id="menuButton">MODUS WECHSELN</button>
   </aside>
@@ -159,7 +180,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 40%,#303
         <div class="stat"><div class="stat-label">SPIELER</div><div class="stat-value" id="playerInfo">-</div></div>
         <div class="stat"><div class="stat-label">KILLS / PUNKTE</div><div class="stat-value" id="scoreboard">0</div></div>
         <div class="stat"><div class="stat-label">VERBLEIBENDE LEBEN</div><div class="stat-value" id="livesText">10 / 10</div></div>
-        <div class="stat"><div class="stat-label">STATUS</div><div class="stat-value" id="statusText">–</div></div>
+        <div class="stat"><div class="stat-label">POWER-UP / MINE</div><div class="stat-value" id="statusText">–</div><div id="powerHint" style="color:#aab79c;font-size:11px;margin-top:6px;line-height:1.35"></div></div>
       </div>
     </div>
   </main>
@@ -214,6 +235,9 @@ body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 40%,#303
         </div>
       </div>
 
+      <label>Arena</label>
+      <div class="bot-row"><button type="button" class="arena-btn selected" data-chaos="0">STANDARD</button><button type="button" class="arena-btn" data-chaos="1">CHAOS</button></div>
+
       <button class="start-button" id="startButton" disabled>SPIEL STARTEN</button>
       <div id="connectionText"></div>
       <button class="back-btn" id="backButton" type="button">← Zurück zur Modus-Auswahl</button>
@@ -231,6 +255,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 40%,#303
 </div>
 
 <!-- Fehlt der Server (z. B. Datei direkt geöffnet), läuft nur der Offline-Modus -->
+<script src="game.js"></script>
 <script src="/socket.io/socket.io.js"></script>
 <script>
 const $ = id => document.getElementById(id);
@@ -265,7 +290,7 @@ const tankColors = [
   ['#1c1c1c','Schwarz'],['#f2f2f2','Weiß'],['#7b4a22','Braun'],['#a3e635','Limette']
 ];
 let selectedColor = tankColors[0][0];
-const ITEM_COLORS = { rapid:'#ff9a2e', health:'#5bd36a', golden:'#ffd24a' };
+const ITEM_COLORS = { reflect:'#7af5ff', overheat:'#ff4a2a', control:'#c24aff', rapid:'#ff9a2e', health:'#5bd36a', golden:'#ffd24a', shield:'#4aa8ff', speed:'#ffe14a', cloak:'#b08cff', teleport:'#d46bff', repair:'#ffffff' };
 
 /* ======================= HILFSFUNKTIONEN ======================= */
 function rr(c, x, y, w, h, r) {
@@ -333,7 +358,7 @@ function buildBackground() {
   const g = bg.getContext('2d'), R = rng(20240611);
 
   const open = [];
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (map[r][c] === 0) open.push([r, c]);
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (map[r][c] !== 1) open.push([r, c]);
   const pick = () => open[Math.floor(R() * open.length)];
 
   // Boden: sandig-erdig mit Flecken
@@ -413,6 +438,18 @@ function buildBackground() {
     }
   }
 
+  // Holzwände (2 = heil, 3/4 = zunehmend rissig)
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const v = map[r][c]; if (v < 2) continue;
+    const x = c * T, y = r * T;
+    g.fillStyle = '#8a5a2b'; g.fillRect(x + 2, y + 2, T - 4, T - 4);
+    g.fillStyle = '#a8723a'; for (let i = 0; i < 3; i++) g.fillRect(x + 4, y + 5 + i * 14, T - 8, 10);
+    g.strokeStyle = '#3d2610'; g.lineWidth = 2; g.strokeRect(x + 2, y + 2, T - 4, T - 4);
+    g.beginPath();
+    for (let k = 0; k < v - 2; k++) { g.moveTo(x + 10 + k * 12, y + 4); g.lineTo(x + 20 + k * 8, y + 25); g.lineTo(x + 12 + k * 14, y + 46); }
+    g.stroke();
+  }
+
   // Abdunkelung zu den Rändern
   const v = g.createRadialGradient(W/2, H/2, Math.min(W, H) * .3, W/2, H/2, Math.hypot(W, H) / 2);
   v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.42)');
@@ -421,10 +458,10 @@ function buildBackground() {
 
 /* ======================= EFFEKTE ======================= */
 const fx = [];
-const FX_DUR = { explode: 900, spawn: 500, itemSpawn: 800, pickup: 450, spark: 220 };
+const FX_DUR = { explode: 900, spawn: 500, itemSpawn: 800, pickup: 450, spark: 220, label: 1200, heal: 1100 };
 
-function addFx(type, x, y, color) {
-  const f = { type, x, y, color: color || '#ffd36a', t0: performance.now(), dur: FX_DUR[type] || 500 };
+function addFx(type, x, y, color, text) {
+  const f = { type, text, x, y, color: color || '#ffd36a', t0: performance.now(), dur: FX_DUR[type] || 500 };
   if (type === 'explode') {
     const cols = ['#ffcf5a', '#ff8a2a', '#3a3a34', f.color];
     f.debris = Array.from({ length: 14 }, () => ({
@@ -480,6 +517,15 @@ function drawFx(now) {
       ctx.beginPath(); ctx.arc(f.x, f.y, 8 + 24 * k, 0, 7); ctx.stroke();
       ctx.fillStyle = f.color;
       for (const p of f.parts) ctx.fillRect(f.x + Math.cos(p.a) * p.v * k - 1.5, f.y + Math.sin(p.a) * p.v * k - 1.5, 3, 3);
+    } else if (f.type === 'heal') {
+      ctx.globalAlpha = 1 - k; ctx.fillStyle = '#7dffa0'; ctx.font = 'bold 16px Arial'; ctx.textAlign = 'center';
+      for (let i = 0; i < 5; i++) ctx.fillText('+', f.x - 20 + i * 10, f.y - 8 - 30 * k - (i % 2) * 8);
+      ctx.strokeStyle = '#fff6c0'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(f.x, f.y - 24 - 10 * k, 9, 3, 0, 0, 7); ctx.stroke();
+    } else if (f.type === 'label') {
+      ctx.globalAlpha = Math.min(1, 2 * (1 - k)); ctx.font = 'bold 13px Arial'; ctx.textAlign = 'center';
+      ctx.lineWidth = 3; ctx.strokeStyle = '#000'; ctx.fillStyle = f.color;
+      const ty = f.y - 26 * k; ctx.strokeText(f.text, f.x, ty); ctx.fillText(f.text, f.x, ty);
     } else {
       ctx.globalAlpha = 1 - k; ctx.strokeStyle = '#fff2b0'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(f.x, f.y, 2 + 8 * k, 0, 7); ctx.stroke();
@@ -489,7 +535,67 @@ function drawFx(now) {
 }
 
 /* ======================= POWER-UP-GRAFIK ======================= */
+function drawCrate(it, now) {
+  if (it.ttl < 4000 && Math.floor(now / 180) % 2) return;
+  const p = .5 + .5 * Math.sin(now / 250);
+  ctx.save(); ctx.translate(it.x, it.y + Math.sin(now / 300 + it.id) * 2.5);
+  const gl = ctx.createRadialGradient(0, 0, 3, 0, 0, 30);
+  const gc = it.special ? (Math.floor(now / 350) % 2 ? '#ff4a6a' : '#ffd24a') : '#ffd24a'; gl.addColorStop(0, gc); gl.addColorStop(1, '#00000000');
+  ctx.globalAlpha = .25 + .25 * p; ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(0, 0, 30, 0, 7); ctx.fill();
+  ctx.globalAlpha = 1; ctx.fillStyle = it.special ? '#3a1f5c' : '#8a5a2b'; ctx.fillRect(-13, -13, 26, 26);
+  ctx.strokeStyle = it.special ? '#ffd24a' : '#3d2610'; ctx.lineWidth = it.special ? 3 : 2; ctx.strokeRect(-13, -13, 26, 26);
+  ctx.beginPath(); ctx.moveTo(-13, -13); ctx.lineTo(13, 13); ctx.moveTo(13, -13); ctx.lineTo(-13, 13); ctx.stroke();
+  ctx.fillStyle = '#ffd24a'; ctx.font = 'bold 16px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.strokeStyle = '#000'; ctx.lineWidth = 3; const q = it.special ? '?!' : '?'; ctx.strokeText(q, 0, 1); ctx.fillText(q, 0, 1);
+  ctx.restore();
+}
+
+function drawTrap(t, now) {
+  ctx.save(); ctx.translate(t.c * TILE + 25, t.r * TILE + 25);
+  ctx.fillStyle = '#2a2d2a'; ctx.fillRect(-18, -18, 36, 36);
+  ctx.strokeStyle = t.warn && Math.floor(now / 100) % 2 ? '#ff9a2e' : (t.active ? '#c0392b' : '#5a615a');
+  ctx.lineWidth = 2; ctx.strokeRect(-18, -18, 36, 36);
+  for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
+    const px = a * 10, py = b * 10;
+    if (t.active) {
+      ctx.fillStyle = '#d8dcd0'; ctx.beginPath(); ctx.moveTo(px - 4, py + 4); ctx.lineTo(px, py - 8); ctx.lineTo(px + 4, py + 4); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#c0392b'; ctx.fillRect(px - 1, py - 8, 2, 3);
+    } else { ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(px, py, 2.5, 0, 7); ctx.fill(); }
+  }
+  ctx.restore();
+}
+
+function drawLaser(l, now) {
+  const x = l.c * TILE, y = l.r * TILE, hz = l.d === 'h';
+  const x1 = hz ? x : x + 25, y1 = hz ? y + 25 : y, x2 = hz ? x + TILE : x + 25, y2 = hz ? y + 25 : y + TILE;
+  ctx.save();
+  if (l.on) {
+    ctx.shadowColor = '#ff2a2a'; ctx.shadowBlur = 14;
+    ctx.strokeStyle = '#ff4040'; ctx.lineWidth = 5 + Math.sin(now / 40);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  } else {
+    ctx.globalAlpha = .3; ctx.strokeStyle = '#ff6060'; ctx.lineWidth = 1; ctx.setLineDash([3, 5]);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  }
+  ctx.setLineDash([]); ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+  ctx.fillStyle = l.on ? '#ff4040' : '#7a1f1f';
+  for (const [ex, ey] of [[x1, y1], [x2, y2]]) { ctx.beginPath(); ctx.arc(ex, ey, 5, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
+
+function drawMine(m, now) {
+  const on = Math.floor(now / Math.max(90, m.ttl / 6)) % 2 === 0;   // blinkt immer schneller
+  ctx.save(); ctx.translate(m.x, m.y);
+  ctx.fillStyle = '#2b2f2b'; ctx.beginPath(); ctx.arc(0, 0, 10, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#6f786b'; ctx.lineWidth = 2; ctx.stroke();
+  if (on) { ctx.globalAlpha = .35; ctx.fillStyle = '#ff3b2f'; ctx.beginPath(); ctx.arc(0, 0, 14, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
+  ctx.fillStyle = on ? '#ff3b2f' : '#5a1713'; ctx.beginPath(); ctx.arc(0, 0, 4, 0, 7); ctx.fill();
+  ctx.restore();
+}
+
 function drawItem(it, now) {
+  if (it.type) { drawCrate(it, now); return; }
   if (it.ttl < 4000 && Math.floor(now / 180) % 2) return;   // blinkt kurz vor dem Verschwinden
   const col = ITEM_COLORS[it.type], pulse = .5 + .5 * Math.sin(now / 250), gold = it.type === 'golden';
   ctx.save();
@@ -569,7 +675,7 @@ function drawTrail(id, p) {
 /* ======================= ZEICHNEN ======================= */
 const angles = { up:0, right:Math.PI/2, down:Math.PI, left:-Math.PI/2 };
 
-function drawTank(p, now) {
+function drawTank0(p, now) {
   const h = PS / 2;
   ctx.save();
   ctx.translate(p.x + h, p.y + h);
@@ -591,6 +697,37 @@ function drawTank(p, now) {
     ctx.fillStyle = '#00000099'; ctx.fillRect(p.x - 3, p.y - 3, PS + 6, PS + 6);
     ctx.fillStyle = '#ff7770'; ctx.font = 'bold 10px Arial'; ctx.textAlign = 'center';
     ctx.fillText('ELIMINIERT', p.x + h, p.y + h + 3);
+    ctx.restore();
+  }
+}
+
+function drawTank(p, now) {
+  ctx.save(); if (p.cloakIn > 0) ctx.globalAlpha = .2;
+  drawTank0(p, now);
+  ctx.restore();
+  const cx = p.x + PS / 2, cy = p.y + PS / 2;
+  if (p.alive && p.reflect > 0) {      // Reflexionsschild: cyanfarbener, rotierender Spiegelring
+    ctx.save(); ctx.strokeStyle = '#7af5ff'; ctx.lineWidth = 3; ctx.setLineDash([10, 6]); ctx.lineDashOffset = -now / 30;
+    ctx.globalAlpha = .9; ctx.beginPath(); ctx.arc(cx, cy, 26, 0, 7); ctx.stroke();
+    ctx.setLineDash([]); ctx.globalAlpha = .18; ctx.fillStyle = '#d8ffff'; ctx.fill(); ctx.restore();
+  }
+  if (p.alive && p.overheatIn > 0) {   // Überhitzung: rotes Glühen und Dampf
+    ctx.save(); ctx.globalAlpha = .35 + .15 * Math.sin(now / 80); ctx.fillStyle = '#ff4a2a';
+    ctx.beginPath(); ctx.arc(cx, cy, 20, 0, 7); ctx.fill();
+    ctx.globalAlpha = .45; ctx.fillStyle = '#d0d0d0';
+    for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(p.x + 8 + i * 7, p.y - 4 - ((now / 25 + i * 9) % 18), 3 + i, 0, 7); ctx.fill(); }
+    ctx.restore();
+  }
+  if (p.alive && p.invertIn > 0) {     // Kontrollverlust: violetter Wirbel
+    ctx.save(); ctx.strokeStyle = '#c24aff'; ctx.lineWidth = 2; ctx.setLineDash([4, 5]); ctx.lineDashOffset = now / 40;
+    ctx.beginPath(); ctx.arc(cx, cy, 23, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#e2a8ff'; ctx.font = 'bold 14px Arial'; ctx.textAlign = 'center'; ctx.fillText('⇄', cx, p.y - 14);
+    ctx.restore();
+  }
+  if (p.shield > 0 && p.alive) {
+    ctx.save(); ctx.strokeStyle = '#4aa8ff'; ctx.lineWidth = p.shield > 1 ? 3 : 2;
+    ctx.globalAlpha = .6 + .3 * Math.sin(now / 150); ctx.fillStyle = '#4aa8ff22';
+    ctx.beginPath(); ctx.arc(p.x + PS / 2, p.y + PS / 2, p.shield > 1 ? 25 : 22, 0, 7); ctx.fill(); ctx.stroke();
     ctx.restore();
   }
 }
@@ -663,6 +800,9 @@ function frame() {
   for (const [id, p] of entries) updateTrail(id, p);
   if (lastState) for (const it of lastState.items || []) drawItem(it, now);
   for (const [id, p] of entries) drawTrail(id, p);
+  if (lastState) for (const t of lastState.traps || []) drawTrap(t, now);
+  if (lastState) for (const l of lastState.lasers || []) drawLaser(l, now);
+  if (lastState) for (const m of lastState.mines || []) drawMine(m, now);
   for (const [, p] of entries) if (p.alive && p.respawnIn > 0) drawSpawnMarker(p, now);
   for (const [, p] of entries) if (!(p.alive && p.respawnIn > 0)) drawTank(p, now);
   if (lastState) drawBullets(lastState.bullets || []);
@@ -722,6 +862,23 @@ function updateUI(state) {
     const st = [];
     if (me.golden) st.push('★ GOLDSCHUSS');
     if (me.rapidIn > 0) st.push('⚡ ' + Math.ceil(me.rapidIn / 1000) + 's');
+    if (me.shield > 0) st.push('🛡 Schild ×' + me.shield);
+    if (me.reflect > 0) st.push('🪞 Reflexion');
+    if (me.overheatIn > 0) st.push('🔥 ' + Math.ceil(me.overheatIn / 1000) + 's');
+    if (me.invertIn > 0) st.push('🌀 ' + Math.ceil(me.invertIn / 1000) + 's');
+    const hint = [];
+    if (me.overheatIn > 0) hint.push('ÜBERHITZUNG: Schießen gesperrt, du bist langsamer');
+    if (me.invertIn > 0) hint.push('KONTROLLVERLUST: Steuerung ist invertiert');
+    if (me.reflect > 0) hint.push('REFLEXIONSSCHILD: wirft den nächsten Schuss zurück');
+    if (me.shield > 0) hint.push('ENERGIESCHILD: blockt noch ' + me.shield + ' Treffer');
+    if (me.golden) hint.push('GOLDENE PATRONE: nächster Schuss tötet sofort');
+    if (me.speedIn > 0) hint.push('SPEED: du fährst schneller');
+    if (me.cloakIn > 0) hint.push('TARNMODUS: du bist kaum sichtbar');
+    if (me.rapidIn > 0) hint.push('SCHNELLFEUER: du schießt doppelt so schnell');
+    $('powerHint').textContent = hint.join(' · ');
+    if (me.speedIn > 0) st.push('💨 ' + Math.ceil(me.speedIn / 1000) + 's');
+    if (me.cloakIn > 0) st.push('👻 ' + Math.ceil(me.cloakIn / 1000) + 's');
+    if (me.mineIn !== undefined) st.push(me.mineIn > 0 ? '💣 ' + Math.ceil(me.mineIn / 1000) + 's' : '💣 bereit (E)');
     $('statusText').textContent = st.join(' · ') || '–';
   }
   updateRanking(players);
@@ -766,6 +923,11 @@ drawPreview();
 document.querySelectorAll('.bot-btn').forEach(b => b.addEventListener('click', () => {
   botCount = Number(b.dataset.n);
   document.querySelectorAll('.bot-btn').forEach(x => x.classList.toggle('selected', x === b));
+}));
+
+document.querySelectorAll('.arena-btn').forEach(b => b.addEventListener('click', () => {
+  chaosSel = b.dataset.chaos === '1';
+  document.querySelectorAll('.arena-btn').forEach(x => x.classList.toggle('selected', x === b));
 }));
 
 /* ======================= MENÜ ======================= */
@@ -839,7 +1001,8 @@ function connectOnline() {
     map = d.map; TILE = d.tileSize; PS = d.playerSize; MAXHP = d.maxHp || 90;
     buildBackground();
   });
-  socket.on('fx', f => { if (mode === 'online') addFx(f.type, f.x, f.y, f.color || ITEM_COLORS[f.item]); });
+  socket.on('fx', f => { if (mode === 'online') addFx(f.type, f.x, f.y, f.color || ITEM_COLORS[f.item], f.text); });
+  socket.on('mapUpdate', m => { map = m; buildBackground(); });
   socket.on('state', state => {
     if (mode !== 'online') return;
     lastState = state;
@@ -861,7 +1024,7 @@ function startOnline() {
     connectionText.textContent = 'Beitritt hat nicht geklappt. Bitte nochmal versuchen.';
   }, 3000);
 
-  socket.emit('setProfile', { name: playerName, color: selectedColor }, res => {
+  socket.emit('setProfile', { name: playerName, color: selectedColor, chaos: chaosSel }, res => {
     done = true; clearTimeout(timer);
     if (res && res.success) {
       gameStarted = true; joining = false;
@@ -871,318 +1034,93 @@ function startOnline() {
 }
 
 /* ======================= OFFLINE-MODUS (Bots) ======================= */
-// Werte wie in der server.js
-const SPEED = 2, BSPEED = 6, DMG = 30, SHOT_CD = 600;
-const BOUNCES = 1, GOLD_BOUNCES = 2, OWN_HURT = true, OWN_ARM = 24;
-const RAPID_MS = 5000, RAPID_FACTOR = 0.5, HEAL_ONLY_HURT = true;
-const PU = { chance: 0.08, checkMs: 1000, maxOnMap: 3, lifetime: 20000, weights: { rapid: 10, health: 10, golden: 3 } };
-let local = null, localTimer = null;
-
-function wall(x, y, s) {
-  for (const [cx, cy] of [[x,y],[x+s,y],[x,y+s],[x+s,y+s]]) {
-    const col = Math.floor(cx / TILE), row = Math.floor(cy / TILE);
-    if (!map[row] || map[row][col] !== 0) return true;
-  }
-  return false;
-}
-
-function mk(id, name, color, bot) {
-  return { id, name, color, bot: !!bot, x:-999, y:-999, hp:MAXHP, lives:LIVES, score:0, kills:0,
-    alive:true, dir:'right', inputs:{up:false,down:false,left:false,right:false},
-    lastShot:0, respawnAt:0, respawnIn:0, golden:false, rapidUntil:0, rapidIn:0,
-    mv:null, turnAt:0, stuck:0, px:-1, py:-1 };
-}
-
-function freeSpawn(list) {
-  for (let i = 0; i < 300; i++) {
-    const c = 1 + Math.floor(Math.random() * (map[0].length - 2));
-    const r = 1 + Math.floor(Math.random() * (map.length - 2));
-    if (map[r][c] !== 0) continue;
-    const x = c * TILE + 10, y = r * TILE + 10, minDist = i < 150 ? 220 : 50;
-    if (!list.some(p => p.alive && Math.hypot(p.x - x, p.y - y) < minDist)) return { x, y };
-  }
-  return { x: 60, y: 60 };
-}
+// Die Spielregeln kommen aus game.js und sind damit identisch zum Server.
+let game = null, localTimer = null, chaosSel = false;
 
 function startOffline() {
   playerName = readName();
   myId = 'me';
-  const players = { me: mk('me', playerName, selectedColor, false) };
+  game = new TankGame.Game({
+    chaos: chaosSel,
+    onFx: f => addFx(f.type, f.x, f.y, f.color || ITEM_COLORS[f.item], f.text),
+    onMap: () => { map = game.map; buildBackground(); }
+  });
+  map = game.map; buildBackground();
 
-  // Bots bekommen zufällige Farben, die noch frei sind
-  const free = tankColors.map(c => c[0]).filter(h => h !== selectedColor);
-  for (let i = 1; i <= botCount; i++) {
+  game.addPlayer('me', { name: playerName, color: selectedColor });
+  const free = tankColors.map(c => c[0]).filter(x => x !== selectedColor);
+  for (let n = 1; n <= botCount; n++) {
     const hex = free.splice(Math.floor(Math.random() * free.length), 1)[0];
-    players['bot' + i] = mk('bot' + i, 'BOT0' + i, hex, true);
+    game.addPlayer('bot' + n, { name: 'BOT0' + n, color: hex, bot: true });
   }
 
-  const list = Object.values(players);
-  for (const p of list) {
-    const s = freeSpawn(list); p.x = s.x; p.y = s.y;
-    addFx('spawn', p.x + PS / 2, p.y + PS / 2, p.color);
-  }
-
-  players.me.inputs = inputs;   // Tastatur steuert direkt den eigenen Panzer
-  local = { players, bullets: [], items: [], nextId: 1, lastRoll: 0, matchOver: false, winner: null };
-  lastState = local;
-
-  $('modeLabel').innerHTML = '<span class="online" style="color:#e8bd45">●</span> OFFLINE · GEGEN BOTS';
+  $('modeLabel').innerHTML = '<span class="online" style="color:#e8bd45">●</span> OFFLINE · GEGEN BOTS' + (chaosSel ? ' · CHAOS' : '');
   gameStarted = true;
   $('startModal').hidden = true;
   clearInterval(localTimer);
-  localTimer = setInterval(localTick, 1000 / 60);
+  localTimer = setInterval(() => {
+    const now = Date.now();
+    if (game.players.me) game.players.me.inputs = inputs;   // Tastatur steuert den eigenen Panzer
+    game.tick(now);
+    lastState = game.snapshot(now);
+    updateUI(lastState);
+  }, 1000 / 60);
 }
 
-function localShoot(p, now) {
-  const cd = now < p.rapidUntil ? SHOT_CD * RAPID_FACTOR : SHOT_CD;
-  if (now - p.lastShot < cd) return;
-  p.lastShot = now;
-  const g = p.golden; p.golden = false;
-  const v = { up:[0,-BSPEED], down:[0,BSPEED], left:[-BSPEED,0], right:[BSPEED,0] }[p.dir];
-  local.bullets.push({
-    owner: p.id, x: p.x + PS/2 - 4, y: p.y + PS/2 - 4, vx: v[0], vy: v[1],
-    golden: g, dmg: g ? MAXHP : DMG, bounces: 0, maxBounces: g ? GOLD_BOUNCES : BOUNCES, age: 0
-  });
+/* ======================= TASTATUR & MAUS ======================= */
+// Pfeiltasten und WASD funktionieren gleichzeitig
+const keyMap = {
+  ArrowUp:'up', KeyW:'up', ArrowDown:'down', KeyS:'down',
+  ArrowLeft:'left', KeyA:'left', ArrowRight:'right', KeyD:'right'
+};
+const held = new Set();
+
+function syncInputs() {
+  inputs.up    = held.has('ArrowUp')    || held.has('KeyW');
+  inputs.down  = held.has('ArrowDown')  || held.has('KeyS');
+  inputs.left  = held.has('ArrowLeft')  || held.has('KeyA');
+  inputs.right = held.has('ArrowRight') || held.has('KeyD');
 }
-
-function lineClear(a, t) {
-  const ax = a.x + 15, ay = a.y + 15, tx = t.x + 15, ty = t.y + 15;
-  const n = Math.ceil(Math.hypot(tx - ax, ty - ay) / 10);
-  for (let k = 1; k < n; k++) {
-    const x = ax + (tx - ax) * k / n, y = ay + (ty - ay) * k / n;
-    const row = Math.floor(y / TILE), col = Math.floor(x / TILE);
-    if (!map[row] || map[row][col] !== 0) return false;
-  }
-  return true;
-}
-
-function think(b, list, now) {
-  const I = { up:false, down:false, left:false, right:false };
-  const foes = list.filter(o => o !== b && o.alive && !o.respawnAt);
-  if (!foes.length) { b.inputs = I; return; }
-
-  let t = foes[0], bd = Infinity;
-  for (const o of foes) {
-    const d = Math.hypot(o.x - b.x, o.y - b.y);
-    if (d < bd) { bd = d; t = o; }
-  }
-
-  // Schussgelegenheit: gleiche Zeile/Spalte und freie Sicht
-  const dx = t.x - b.x, dy = t.y - b.y;
-  let face = null;
-  if (bd < 600 && lineClear(b, t)) {
-    if (Math.abs(dy) < 14) face = dx > 0 ? 'right' : 'left';
-    else if (Math.abs(dx) < 14) face = dy > 0 ? 'down' : 'up';
-  }
-  if (face) {
-    b.dir = face; b.inputs = I; b.mv = null;
-    const gap = (now < b.rapidUntil ? 0.5 : 1) * (800 + Math.random() * 500);
-    if (now - b.lastShot > gap) localShoot(b, now);
-    return;
-  }
-
-  // Bewegung: Power-Up in der Nähe holen, sonst meist Richtung Gegner
-  let goal = t, gd = 300;
-  for (const it of local.items) {
-    const d = Math.hypot(it.x - b.x - 15, it.y - b.y - 15);
-    if (d < gd && (it.type !== 'health' || b.hp < MAXHP)) { gd = d; goal = { x: it.x - 15, y: it.y - 15 }; }
-  }
-  const mx = goal.x - b.x, my = goal.y - b.y;
-
-  b.stuck = (b.mv && b.x === b.px && b.y === b.py) ? b.stuck + 1 : 0;
-  b.px = b.x; b.py = b.y;
-
-  if (!b.mv || now > b.turnAt || b.stuck > 2) {
-    const horiz = Math.abs(mx) > Math.abs(my);
-    let pick;
-    if (Math.random() < 0.65) {
-      const alongMain = Math.random() < 0.6 ? horiz : !horiz;
-      pick = alongMain ? (mx > 0 ? 'right' : 'left') : (my > 0 ? 'down' : 'up');
-    } else {
-      pick = ['up','down','left','right'][Math.floor(Math.random() * 4)];
-    }
-    b.mv = pick;
-    b.turnAt = now + 400 + Math.random() * 1100;
-    b.stuck = 0;
-  }
-  I[b.mv] = true;
-  b.inputs = I;
-}
-
-function moveTank(p) {
-  let nx = p.x, ny = p.y;
-  const i = p.inputs;
-  if (i.up)    { ny -= SPEED; p.dir = 'up'; }
-  if (i.down)  { ny += SPEED; p.dir = 'down'; }
-  if (i.left)  { nx -= SPEED; p.dir = 'left'; }
-  if (i.right) { nx += SPEED; p.dir = 'right'; }
-  if (!wall(nx, p.y, PS)) p.x = nx;
-  if (!wall(p.x, ny, PS)) p.y = ny;
-}
-
-function localEnd() {
-  const L = local;
-  if (L.matchOver) return;
-  const alive = Object.values(L.players).filter(p => p.alive);
-  if (alive.length > 1) return;
-
-  L.matchOver = true;
-  L.winner = alive.length === 1 ? alive[0].name : null;
-
-  setTimeout(() => {
-    if (local !== L) return;
-    L.bullets = []; L.items = []; L.matchOver = false; L.winner = null;
-    const list = Object.values(L.players);
-    for (const p of list) p.alive = false;
-    for (const p of list) {
-      const s = freeSpawn(list);
-      Object.assign(p, { x:s.x, y:s.y, hp:MAXHP, lives:LIVES, score:0, kills:0, alive:true,
-        respawnAt:0, golden:false, rapidUntil:0, dir:'right' });
-      addFx('spawn', p.x + PS / 2, p.y + PS / 2, p.color);
-    }
-  }, 8000);
-}
-
-function killLocal(o, shooter, now, list) {
-  o.hp = 0; o.lives -= 1; o.golden = false; o.rapidUntil = 0;
-  if (shooter && shooter !== o) { shooter.score++; shooter.kills++; }
-  addFx('explode', o.x + PS / 2, o.y + PS / 2, o.color);
-  if (o.lives > 0) {
-    const s = freeSpawn(list);
-    o.x = s.x; o.y = s.y; o.respawnAt = now + RESPAWN_MS;
-  } else {
-    o.alive = false;
-  }
-  localEnd();
-}
-
-function pickType() {
-  const e = Object.entries(PU.weights);
-  let roll = Math.random() * e.reduce((s, [, w]) => s + w, 0);
-  for (const [t, w] of e) { roll -= w; if (roll < 0) return t; }
-  return e[0][0];
-}
-
-function rollLocalItem(L, now, list) {
-  if (L.matchOver || L.items.length >= PU.maxOnMap || Math.random() > PU.chance) return;
-  const type = pickType();
-  for (let a = 0; a < 100; a++) {
-    const c = 1 + Math.floor(Math.random() * (map[0].length - 2));
-    const r = 1 + Math.floor(Math.random() * (map.length - 2));
-    if (map[r][c] !== 0) continue;
-    const x = c * TILE + TILE / 2, y = r * TILE + TILE / 2;
-    if (list.some(p => p.alive && Math.hypot(p.x + PS / 2 - x, p.y + PS / 2 - y) < 90)) continue;
-    if (L.items.some(i => Math.hypot(i.x - x, i.y - y) < 60)) continue;
-    L.items.push({ id: L.nextId++, type, x, y, expiresAt: now + PU.lifetime, ttl: PU.lifetime });
-    addFx('itemSpawn', x, y, ITEM_COLORS[type]);
-    return;
-  }
-}
-
-function updateLocalItems(L, now, list) {
-  if (now - L.lastRoll >= PU.checkMs) { L.lastRoll = now; rollLocalItem(L, now, list); }
-  for (let i = L.items.length - 1; i >= 0; i--) {
-    const it = L.items[i];
-    if (now >= it.expiresAt) { L.items.splice(i, 1); continue; }
-    it.ttl = it.expiresAt - now;
-    for (const p of list) {
-      if (!p.alive || p.respawnAt) continue;
-      if (Math.hypot(p.x + PS / 2 - it.x, p.y + PS / 2 - it.y) > 26) continue;
-      if (it.type === 'health' && HEAL_ONLY_HURT && p.hp >= MAXHP) continue;
-      if (it.type === 'rapid') p.rapidUntil = now + RAPID_MS;
-      if (it.type === 'health') p.hp = MAXHP;
-      if (it.type === 'golden') p.golden = true;
-      addFx('pickup', it.x, it.y, ITEM_COLORS[it.type]);
-      L.items.splice(i, 1);
-      break;
-    }
-  }
-}
-
-function localTick() {
-  const L = local;
-  if (!L) return;
-  const now = Date.now();
-  const list = Object.values(L.players);
-
-  if (!L.matchOver) {
-    for (const p of list) {
-      if (!p.alive) continue;
-      if (p.respawnAt) {
-        if (now >= p.respawnAt) {
-          p.respawnAt = 0; p.hp = MAXHP;
-          addFx('spawn', p.x + PS / 2, p.y + PS / 2, p.color);
-        }
-        continue;
-      }
-      if (p.bot) think(p, list, now);
-      moveTank(p);
-    }
-    updateLocalItems(L, now, list);
-  }
-  for (const p of list) {
-    p.respawnIn = p.respawnAt ? Math.max(0, p.respawnAt - now) : 0;
-    p.rapidIn = Math.max(0, p.rapidUntil - now);
-  }
-
-  for (let i = L.bullets.length - 1; i >= 0; i--) {
-    const b = L.bullets[i];
-    b.x += b.vx; b.y += b.vy; b.age++;
-
-    if (L.matchOver) { L.bullets.splice(i, 1); continue; }
-
-    // Wandkontakt: abprallen oder verschwinden
-    if (wall(b.x, b.y, 8)) {
-      addFx('spark', b.x + 4, b.y + 4);
-      if (b.bounces >= b.maxBounces) { L.bullets.splice(i, 1); continue; }
-      b.x -= b.vx; b.y -= b.vy; b.vx = -b.vx; b.vy = -b.vy; b.bounces++;
-      continue;
-    }
-
-    let hit = false;
-    for (const o of list) {
-      if (o.id === b.owner && (!OWN_HURT || b.bounces === 0 || b.age < OWN_ARM)) continue;
-      if (!o.alive || o.respawnAt) continue;
-      if (b.x < o.x + PS && b.x + 8 > o.x && b.y < o.y + PS && b.y + 8 > o.y) {
-        o.hp -= b.dmg;
-        addFx('spark', b.x + 4, b.y + 4);
-        if (o.hp <= 0) killLocal(o, L.players[b.owner], now, list);
-        hit = true;
-        break;
-      }
-    }
-    if (hit) L.bullets.splice(i, 1);
-  }
-
-  updateUI(L);
-}
-
-/* ======================= TASTATUR ======================= */
-const keyMap = { ArrowUp:'up', ArrowDown:'down', ArrowLeft:'left', ArrowRight:'right' };
 
 function sendInput() { if (mode === 'online' && socket) socket.emit('input', inputs); }
 function doShoot() {
   if (mode === 'online' && socket) socket.emit('shoot');
-  else if (mode === 'offline' && local) {
-    const me = local.players.me;
-    if (me.alive && !me.respawnAt && !local.matchOver) localShoot(me, Date.now());
-  }
+  else if (mode === 'offline' && game) game.shoot('me', Date.now());
+}
+function doMine() {
+  if (mode === 'online' && socket) socket.emit('mine');
+  else if (mode === 'offline' && game) game.mine('me', Date.now());
 }
 
 window.addEventListener('keydown', e => {
   if (!gameStarted) return;
   if (keyMap[e.code] || e.code === 'Space') e.preventDefault();
-  if (keyMap[e.code]) inputs[keyMap[e.code]] = true;
+  if (keyMap[e.code]) { held.add(e.code); syncInputs(); }
   if (e.code === 'Space' && !e.repeat) doShoot();
+  if (e.code === 'KeyE' && !e.repeat) doMine();
   sendInput();
 });
 window.addEventListener('keyup', e => {
-  if (keyMap[e.code]) inputs[keyMap[e.code]] = false;
-  sendInput();
+  if (!keyMap[e.code]) return;
+  held.delete(e.code); syncInputs(); sendInput();
 });
 window.addEventListener('blur', () => {
-  for (const k in inputs) inputs[k] = false;
-  sendInput();
+  held.clear(); syncInputs(); sendInput();
+});
+
+// Linksklick = schießen (Klicks auf Buttons und Eingabefelder zählen nicht)
+window.addEventListener('mousedown', e => {
+  if (!gameStarted || e.button !== 0) return;
+  if (e.target.closest('button, input, a')) return;
+  e.preventDefault();
+  doShoot();
+});
+
+// Rechtsklick = Mine legen
+window.addEventListener('contextmenu', e => { if (gameStarted) e.preventDefault(); });
+window.addEventListener('mousedown', e => {
+  if (!gameStarted || e.button !== 2) return;
+  doMine();
 });
 
 /* ======================= START ======================= */
